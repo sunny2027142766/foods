@@ -1,0 +1,70 @@
+.luck-page {
+  min-height: 100vh;
+}
+
+.machine {
+  border-radius: 28rpx;
+  padding: 32rpx;
+  background: #233f3b;
+  color: #fffaf2;
+}
+
+.machine-title {
+  font-size: 42rpx;
+  font-weight: 800;
+  text-align: center;
+}
+
+.dish-window {
+  display: flex;
+  min-height: 430rpx;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  margin: 30rpx 0;
+  border: 8rpx solid rgba(255, 255, 255, 0.16);
+  border-radius: 24rpx;
+  background: #fffaf2;
+  color: #2d2824;
+  text-align: center;
+}
+
+.emoji {
+  font-size: 112rpx;
+}
+
+.dish-name {
+  max-width: 480rpx;
+  margin: 22rpx 0 14rpx;
+  font-size: 38rpx;
+  font-weight: 800;
+}
+
+.dish-window .muted {
+  max-width: 500rpx;
+  padding: 0 28rpx;
+  line-height: 1.45;
+}
+
+.stats {
+  display: flex;
+  min-height: 106rpx;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24rpx;
+  padding: 0 28rpx;
+  font-size: 29rpx;
+  font-weight: 800;
+}
+
+.stats text:last-child {
+  color: #d34f47;
+  font-size: 38rpx;
+}
+
+.empty {
+  margin-top: 24rpx;
+  padding: 28rpx;
+  color: #8a7b6c;
+  line-height: 1.5;
+}

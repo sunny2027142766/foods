@@ -1,0 +1,19 @@
+<navigation-bar title="心动反应力" back="{{true}}" color="#2d2824" background="#f8f3ea"></navigation-bar>
+<view class="page reaction-page">
+  <view class="panel">
+    <view class="title">反应力挑战</view>
+    <view class="copy">{{message}}</view>
+    <view class="result" wx:if="{{reaction}}">{{reaction}}ms</view>
+  </view>
+
+  <button class="target {{status}}" bindtap="tapTarget">
+    <text>{{targetText}}</text>
+  </button>
+
+  <view class="best card">
+    <text>最高分</text>
+    <text>{{best}}</text>
+  </view>
+
+  <button class="primary-btn" bindtap="start">{{startText}}</button>
+</view>

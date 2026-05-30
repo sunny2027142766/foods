@@ -1,0 +1,60 @@
+<navigation-bar title="恋爱小饭桌" back="{{false}}" color="#2d2824" background="#f8f3ea"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page home-page">
+    <view class="hero">
+      <view>
+        <text class="eyebrow">For my favorite girl</text>
+        <view class="hero-title">{{greeting}}</view>
+        <view class="hero-copy">点餐、提醒、小游戏都放在这里，饭点不纠结，等餐也不无聊。</view>
+      </view>
+      <view class="hero-plate">
+        <text>🍚</text>
+        <text>🍤</text>
+        <text>🍓</text>
+      </view>
+    </view>
+
+    <view class="quick-actions">
+      <button class="primary-btn" bindtap="goOrder">现在点餐</button>
+      <button class="secondary-btn" bindtap="goGames">玩小游戏</button>
+    </view>
+
+    <view class="section">
+      <view class="section-title">
+        <text>饭点提醒</text>
+        <text class="section-link" bindtap="goAdmin">设置</text>
+      </view>
+      <view class="reminder-list">
+        <view class="reminder card" wx:for="{{reminders}}" wx:key="id">
+          <view>
+            <view class="reminder-label">{{item.label}}</view>
+            <view class="muted">到点提醒她来选饭</view>
+          </view>
+          <text class="reminder-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{latestOrder}}">
+      <view class="section-title">最近订单</view>
+      <view class="latest-order card">
+        <view>
+          <view class="latest-title">{{latestOrder.dishName}}</view>
+          <view class="muted">{{latestOrder.mealTime}} · ¥{{latestOrder.price}} · {{latestOrder.noteText}}</view>
+        </view>
+        <text class="tag">{{latestOrder.status}}</text>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">今日推荐</view>
+      <view class="dish-grid">
+        <view class="dish-card card" wx:for="{{featuredDishes}}" wx:key="id">
+          <text class="dish-emoji">{{item.emoji}}</text>
+          <view class="dish-name">{{item.name}}</view>
+          <view class="muted">{{item.category}} · ¥{{item.price}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

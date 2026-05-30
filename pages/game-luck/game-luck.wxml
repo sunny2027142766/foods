@@ -1,0 +1,21 @@
+<navigation-bar title="今天吃什么" back="{{true}}" color="#2d2824" background="#f8f3ea"></navigation-bar>
+<view class="page luck-page">
+  <view class="machine">
+    <view class="machine-title">选择困难交给命运</view>
+    <view class="dish-window">
+      <text class="emoji">{{emoji}}</text>
+      <text class="dish-name">{{dishName}}</text>
+      <text class="muted">{{dishDesc}}</text>
+    </view>
+    <button class="primary-btn" bindtap="draw">{{buttonText}}</button>
+  </view>
+
+  <view class="stats card">
+    <text>已抽中次数</text>
+    <text>{{best}}</text>
+  </view>
+
+  <view class="empty card" wx:if="{{!options.length}}">
+    管理页还没有上架菜品，先添加几道再来抽。
+  </view>
+</view>

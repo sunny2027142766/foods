@@ -1,0 +1,65 @@
+.game-page {
+  min-height: 100vh;
+}
+
+.scorebar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14rpx;
+  margin-bottom: 28rpx;
+}
+
+.scorebar view {
+  min-height: 112rpx;
+  border-radius: 16rpx;
+  padding: 18rpx;
+  background: #fffaf2;
+  text-align: center;
+  box-shadow: 0 10rpx 26rpx rgba(69, 47, 31, 0.07);
+}
+
+.label,
+.value {
+  display: block;
+}
+
+.label {
+  color: #8a7b6c;
+  font-size: 23rpx;
+}
+
+.value {
+  margin-top: 10rpx;
+  color: #d34f47;
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+}
+
+.memory-card {
+  display: flex;
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  border: 1rpx solid rgba(69, 47, 31, 0.1);
+  border-radius: 18rpx;
+  background: #233f3b;
+  color: #fffaf2;
+  font-size: 52rpx;
+  font-weight: 800;
+}
+
+.memory-card.open {
+  background: #fffaf2;
+  color: #2d2824;
+}
+
+.memory-card.done {
+  background: #dff0eb;
+}

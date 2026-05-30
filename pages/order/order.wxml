@@ -1,0 +1,68 @@
+<navigation-bar title="今日点餐" back="{{false}}" color="#2d2824" background="#f8f3ea"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page order-page">
+    <view class="order-banner">
+      <view>
+        <view class="banner-title">今天想吃什么？</view>
+        <view class="banner-copy">选好以后我就知道要准备什么，备注也可以写口味、小心情。</view>
+      </view>
+      <text class="banner-icon">🥢</text>
+    </view>
+
+    <view class="section">
+      <view class="section-title">菜单</view>
+      <view class="empty card" wx:if="{{!menu.length}}">
+        <text>菜谱还没有上架，去管理页添加第一道菜。</text>
+      </view>
+      <view class="dish-list">
+        <view class="dish-row card {{item.className}}" wx:for="{{menu}}" wx:key="id" data-id="{{item.id}}" bindtap="selectDish">
+          <text class="dish-emoji">{{item.emoji}}</text>
+          <view class="dish-main">
+            <view class="dish-name">{{item.name}}</view>
+            <view class="muted">{{item.desc}}</view>
+          </view>
+          <view class="dish-side">
+            <text class="dish-price">¥{{item.price}}</text>
+            <text class="tag">{{item.category}}</text>
+            <text class="select-pill">{{item.selectText}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">点餐信息</view>
+      <view class="form card">
+        <view class="summary">
+          <text>已选 {{selectedCount}} 道</text>
+          <text>合计 ¥{{totalPrice}}</text>
+        </view>
+        <view class="field">
+          <text class="field-label">饭点</text>
+          <picker mode="selector" range="{{mealTimes}}" value="{{mealTimeIndex}}" bindchange="changeMealTime">
+            <view class="picker-value">{{mealTimes[mealTimeIndex]}}</view>
+          </picker>
+        </view>
+        <view class="field textarea-field">
+          <text class="field-label">备注</text>
+          <textarea value="{{note}}" maxlength="80" placeholder="比如少辣、多加青菜、今天想喝汤" bindinput="changeNote"></textarea>
+        </view>
+        <button class="primary-btn" bindtap="submitOrder">提交点餐</button>
+        <button class="ghost-btn reminder-btn" bindtap="requestReminderPermission">开启饭点订阅提醒</button>
+      </view>
+    </view>
+
+    <view class="section" wx:if="{{orders.length}}">
+      <view class="section-title">最近记录</view>
+      <view class="history">
+        <view class="history-row card" wx:for="{{orders}}" wx:key="id">
+          <view>
+            <view class="history-title">{{item.emoji}} {{item.dishName}}</view>
+            <view class="muted">{{item.mealTime}} · ¥{{item.price}} · {{item.noteText}}</view>
+          </view>
+          <text class="tag">{{item.status}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

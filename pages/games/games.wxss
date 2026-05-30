@@ -1,0 +1,68 @@
+page {
+  height: 100%;
+}
+
+.scrollarea {
+  height: calc(100vh - 96rpx);
+  overflow-y: auto;
+}
+
+.games-head {
+  min-height: 230rpx;
+  border-radius: 26rpx;
+  padding: 34rpx;
+  background: linear-gradient(135deg, #233f3b 0%, #2f6a63 100%);
+  color: #fffaf2;
+}
+
+.games-title {
+  font-size: 46rpx;
+  font-weight: 800;
+}
+
+.games-copy {
+  max-width: 520rpx;
+  margin-top: 18rpx;
+  color: rgba(255, 250, 242, 0.78);
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+.game-list {
+  display: grid;
+  gap: 18rpx;
+  margin-top: 28rpx;
+}
+
+.game-card {
+  display: grid;
+  min-height: 150rpx;
+  grid-template-columns: 82rpx minmax(0, 1fr) 92rpx;
+  align-items: center;
+  gap: 18rpx;
+  padding: 24rpx;
+}
+
+.game-icon {
+  font-size: 56rpx;
+}
+
+.game-title {
+  margin-bottom: 10rpx;
+  font-size: 31rpx;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.score {
+  display: grid;
+  gap: 8rpx;
+  justify-items: center;
+  color: #d34f47;
+  font-size: 22rpx;
+  font-weight: 800;
+}
+
+.score text:last-child {
+  font-size: 34rpx;
+}

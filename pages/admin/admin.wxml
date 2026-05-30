@@ -1,0 +1,92 @@
+<navigation-bar title="小饭桌管理" back="{{false}}" color="#2d2824" background="#f8f3ea"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page admin-page">
+    <view class="lock-card card" wx:if="{{!unlocked}}">
+      <view class="lock-icon">🔐</view>
+      <view class="admin-title">管理入口</view>
+      <view class="admin-copy">输入口令后可以维护菜谱、饭点和订单。</view>
+      <input password placeholder="默认口令 0520" value="{{pinInput}}" bindinput="changePin" />
+      <button class="primary-btn" bindtap="unlock">进入管理</button>
+    </view>
+
+    <block wx:else>
+    <view class="admin-head">
+      <view>
+        <view class="admin-title">菜谱和饭点都在这里管</view>
+        <view class="admin-copy">先用本地存储做 MVP，之后可以直接迁到云数据库。</view>
+      </view>
+      <view class="head-actions">
+        <text>🧑‍🍳</text>
+        <button class="mini-btn" bindtap="lock">锁定</button>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">新增菜品</view>
+      <view class="form card">
+        <input placeholder="菜名" value="{{form.name}}" data-field="name" bindinput="changeForm" />
+        <view class="two-cols">
+          <input type="digit" placeholder="价格" value="{{form.price}}" data-field="price" bindinput="changeForm" />
+          <input placeholder="图标" value="{{form.emoji}}" data-field="emoji" bindinput="changeForm" />
+        </view>
+        <picker mode="selector" range="{{categories}}" value="{{categoryIndex}}" bindchange="changeCategory">
+          <view class="picker-value">{{form.category}}</view>
+        </picker>
+        <textarea placeholder="描述，比如少油少辣、适合晚饭" value="{{form.desc}}" data-field="desc" bindinput="changeForm"></textarea>
+        <button class="primary-btn" bindtap="addDish">添加到菜谱</button>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">饭点提醒</view>
+      <view class="reminder-list">
+        <view class="reminder card" wx:for="{{reminders}}" wx:key="id">
+          <view>
+            <view class="row-title">{{item.label}}</view>
+            <view class="muted">{{item.statusText}}</view>
+          </view>
+          <picker mode="time" value="{{item.time}}" data-id="{{item.id}}" bindchange="changeReminderTime">
+            <view class="time-pill">{{item.time}}</view>
+          </picker>
+          <switch checked="{{item.enabled}}" data-id="{{item.id}}" bindchange="toggleReminder" color="#d34f47" />
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">菜谱列表</view>
+      <view class="menu-list">
+        <view class="dish card" wx:for="{{menu}}" wx:key="id">
+          <view class="dish-info">
+            <text class="dish-emoji">{{item.emoji}}</text>
+            <view class="dish-main">
+              <view class="row-title">{{item.name}}</view>
+              <view class="muted">{{item.dishMeta}}</view>
+              <view class="dish-desc">{{item.desc}}</view>
+            </view>
+          </view>
+          <view class="dish-actions">
+            <text class="status-pill {{item.statusClass}}">{{item.statusLabel}}</text>
+            <button class="mini-btn" data-id="{{item.id}}" bindtap="toggleDish">{{item.statusText}}</button>
+            <button class="mini-btn delete" data-id="{{item.id}}" bindtap="deleteDish">删除</button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">订单处理</view>
+      <view class="empty card" wx:if="{{!orders.length}}">还没有点餐记录。</view>
+      <view class="order-list">
+        <view class="order card" wx:for="{{orders}}" wx:key="id">
+          <view>
+            <view class="row-title">{{item.emoji}} {{item.dishName}}</view>
+            <view class="muted">{{item.mealTime}} · ¥{{item.price}} · {{item.noteText}}</view>
+          </view>
+          <button class="mini-btn done" data-id="{{item.id}}" bindtap="completeOrder">{{item.status}}</button>
+        </view>
+      </view>
+    </view>
+    </block>
+  </view>
+</scroll-view>

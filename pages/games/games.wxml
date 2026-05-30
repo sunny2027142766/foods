@@ -1,0 +1,23 @@
+<navigation-bar title="小游戏" back="{{false}}" color="#2d2824" background="#f8f3ea"></navigation-bar>
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page games-page">
+    <view class="games-head">
+      <view class="games-title">等餐时间玩一会儿</view>
+      <view class="games-copy">三款轻量小游戏，适合碎片时间放松一下。</view>
+    </view>
+
+    <view class="game-list">
+      <view class="game-card card" wx:for="{{games}}" wx:key="title" data-url="{{item.url}}" bindtap="openGame">
+        <text class="game-icon">{{item.icon}}</text>
+        <view class="game-main">
+          <view class="game-title">{{item.title}}</view>
+          <view class="muted">{{item.desc}}</view>
+        </view>
+        <view class="score">
+          <text>最高</text>
+          <text>{{item.best}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

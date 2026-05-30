@@ -1,0 +1,101 @@
+/**app.wxss**/
+page {
+  background: #f8f3ea;
+  color: #2d2824;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+view,
+text,
+button,
+input,
+textarea {
+  box-sizing: border-box;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  line-height: 1;
+}
+
+button::after {
+  border: 0;
+}
+
+.page {
+  min-height: 100vh;
+  padding: 24rpx 28rpx 48rpx;
+}
+
+.section {
+  margin-top: 28rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18rpx;
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #2d2824;
+}
+
+.card {
+  border: 1rpx solid rgba(69, 47, 31, 0.08);
+  border-radius: 16rpx;
+  background: #fffaf2;
+  box-shadow: 0 12rpx 32rpx rgba(69, 47, 31, 0.08);
+}
+
+.primary-btn,
+.secondary-btn,
+.ghost-btn,
+.danger-btn {
+  display: flex;
+  min-height: 84rpx;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14rpx;
+  font-size: 28rpx;
+  font-weight: 700;
+}
+
+.primary-btn {
+  background: #d34f47;
+  color: #fff;
+}
+
+.secondary-btn {
+  background: #1f746a;
+  color: #fff;
+}
+
+.ghost-btn {
+  border: 1rpx solid rgba(69, 47, 31, 0.16);
+  color: #57483c;
+}
+
+.danger-btn {
+  background: #7f2e2b;
+  color: #fff;
+}
+
+.muted {
+  color: #8a7b6c;
+}
+
+.tag {
+  display: inline-flex;
+  min-height: 44rpx;
+  align-items: center;
+  border-radius: 999rpx;
+  padding: 0 18rpx;
+  background: #efe4d4;
+  color: #715b49;
+  font-size: 23rpx;
+  font-weight: 600;
+}

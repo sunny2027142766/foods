@@ -1,0 +1,25 @@
+<navigation-bar title="甜点记忆牌" back="{{true}}" color="#2d2824" background="#f8f3ea"></navigation-bar>
+<view class="page game-page">
+  <view class="scorebar">
+    <view>
+      <text class="label">步数</text>
+      <text class="value">{{moves}}</text>
+    </view>
+    <view>
+      <text class="label">配对</text>
+      <text class="value">{{matched}}/6</text>
+    </view>
+    <view>
+      <text class="label">最高</text>
+      <text class="value">{{best}}</text>
+    </view>
+  </view>
+
+  <view class="board">
+    <view class="memory-card {{item.className}}" wx:for="{{cards}}" wx:key="id" data-id="{{item.id}}" bindtap="flip">
+      <text>{{item.display}}</text>
+    </view>
+  </view>
+
+  <button class="primary-btn" bindtap="startGame">重新开始</button>
+</view>

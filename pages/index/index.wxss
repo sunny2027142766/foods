@@ -1,0 +1,133 @@
+page {
+  height: 100%;
+}
+
+.scrollarea {
+  height: calc(100vh - 96rpx);
+  overflow-y: auto;
+}
+
+.home-page {
+  padding-bottom: 80rpx;
+}
+
+.hero {
+  display: flex;
+  min-height: 330rpx;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28rpx;
+  border-radius: 28rpx;
+  padding: 34rpx;
+  background: linear-gradient(135deg, #fff1db 0%, #f8c7b0 50%, #cfe7df 100%);
+  overflow: hidden;
+}
+
+.hero > view:first-child,
+.latest-order > view {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 18rpx;
+  color: #7a5444;
+  font-size: 24rpx;
+  font-weight: 700;
+}
+
+.hero-title {
+  max-width: 430rpx;
+  font-size: 48rpx;
+  font-weight: 800;
+  line-height: 1.14;
+  color: #2c251f;
+  overflow-wrap: anywhere;
+}
+
+.hero-copy {
+  max-width: 470rpx;
+  margin-top: 20rpx;
+  color: #604f43;
+  font-size: 27rpx;
+  line-height: 1.55;
+}
+
+.hero-plate {
+  display: flex;
+  width: 180rpx;
+  height: 180rpx;
+  flex: none;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  border: 8rpx solid rgba(255, 255, 255, 0.78);
+  border-radius: 50%;
+  background: rgba(255, 250, 242, 0.76);
+  box-shadow: inset 0 0 0 1rpx rgba(69, 47, 31, 0.06);
+  font-size: 56rpx;
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18rpx;
+  margin-top: 24rpx;
+}
+
+.section-link {
+  color: #d34f47;
+  font-size: 26rpx;
+}
+
+.reminder-list {
+  display: grid;
+  gap: 16rpx;
+}
+
+.reminder,
+.latest-order {
+  display: flex;
+  min-height: 116rpx;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18rpx;
+  padding: 24rpx;
+}
+
+.reminder-label,
+.latest-title {
+  margin-bottom: 10rpx;
+  font-size: 30rpx;
+  font-weight: 800;
+}
+
+.reminder-time {
+  color: #d34f47;
+  font-size: 34rpx;
+  font-weight: 800;
+}
+
+.dish-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14rpx;
+}
+
+.dish-card {
+  min-height: 180rpx;
+  padding: 20rpx 14rpx;
+  text-align: center;
+}
+
+.dish-emoji {
+  display: block;
+  font-size: 52rpx;
+}
+
+.dish-name {
+  margin: 12rpx 0 8rpx;
+  font-size: 25rpx;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
