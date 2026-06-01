@@ -16,8 +16,8 @@ page {
   gap: 22rpx;
   border-radius: 26rpx;
   padding: 30rpx;
-  background: #fffaf2;
-  box-shadow: 0 12rpx 32rpx rgba(69, 47, 31, 0.08);
+  background: #fffefd;
+  box-shadow: 0 14rpx 34rpx rgba(191, 99, 111, 0.08);
 }
 
 .lock-card {
@@ -51,7 +51,7 @@ page {
 
 .admin-copy {
   margin-top: 14rpx;
-  color: #7a6b5d;
+  color: #9b817a;
   font-size: 26rpx;
   line-height: 1.5;
 }
@@ -66,10 +66,10 @@ input,
 textarea,
 .picker-value {
   width: 100%;
-  border: 1rpx solid rgba(69, 47, 31, 0.12);
-  border-radius: 14rpx;
-  background: #fff;
-  color: #2d2824;
+  border: 1rpx solid rgba(255, 127, 150, 0.16);
+  border-radius: 18rpx;
+  background: #fffefd;
+  color: #4a332f;
   font-size: 28rpx;
 }
 
@@ -110,16 +110,19 @@ textarea {
   min-height: 118rpx;
   align-items: center;
   gap: 18rpx;
-  padding: 22rpx;
+  padding: 20rpx;
 }
 
 .reminder {
-  grid-template-columns: 1fr 132rpx 104rpx;
+  grid-template-columns: minmax(0, 1fr) 132rpx 96rpx;
 }
 
 .dish {
-  display: block;
-  min-height: auto;
+  display: flex;
+  min-height: 150rpx;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 18rpx;
 }
 
 .order {
@@ -139,20 +142,28 @@ textarea {
   align-items: center;
   justify-content: center;
   border-radius: 999rpx;
-  background: #efe4d4;
-  color: #57483c;
+  background: #fff0f3;
+  color: #dc647b;
   font-weight: 800;
 }
 
 .dish-emoji {
+  display: flex;
+  width: 74rpx;
+  height: 74rpx;
+  align-items: center;
+  justify-content: center;
   flex: none;
-  font-size: 48rpx;
+  border-radius: 24rpx;
+  background: #fff0f3;
+  font-size: 42rpx;
 }
 
 .dish-info {
   display: flex;
   min-width: 0;
-  align-items: flex-start;
+  flex: 1;
+  align-items: center;
   gap: 18rpx;
 }
 
@@ -161,49 +172,76 @@ textarea {
   flex: 1;
 }
 
-.dish-desc {
-  margin-top: 10rpx;
+.dish-title-row {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14rpx;
+}
+
+.dish-title-row .row-title {
+  min-width: 0;
+  margin-bottom: 0;
+}
+
+.dish-meta {
+  display: flex;
+  gap: 12rpx;
+  margin-top: 12rpx;
+  flex-wrap: wrap;
+}
+
+.dish-meta text {
+  display: inline-flex;
+  max-width: 100%;
+  min-height: 42rpx;
+  align-items: center;
+  border-radius: 999rpx;
+  padding: 0 16rpx;
+  background: #f8f2ec;
   color: #8a7b6c;
-  font-size: 25rpx;
-  line-height: 1.45;
+  font-size: 23rpx;
+  font-weight: 700;
   overflow-wrap: anywhere;
 }
 
 .dish-actions {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
+  flex-direction: column;
   gap: 12rpx;
-  margin-top: 18rpx;
-  flex-wrap: wrap;
+  flex: none;
 }
 
 .mini-btn {
   display: flex;
-  min-width: 108rpx;
+  min-width: 104rpx;
   min-height: 56rpx;
   align-items: center;
   justify-content: center;
-  border-radius: 12rpx;
-  background: #efe4d4;
-  color: #57483c;
+  border-radius: 999rpx;
+  background: #fff0f3;
+  color: #dc647b;
   font-size: 23rpx;
   font-weight: 800;
 }
 
 .status-pill {
   display: flex;
-  min-height: 56rpx;
+  flex: none;
+  min-height: 44rpx;
   align-items: center;
   border-radius: 999rpx;
-  padding: 0 18rpx;
-  font-size: 23rpx;
+  padding: 0 16rpx;
+  font-size: 22rpx;
   font-weight: 800;
 }
 
 .status-pill.enabled {
   background: #dff0eb;
-  color: #1f746a;
+  color: #2c9a86;
 }
 
 .status-pill.disabled {
@@ -218,7 +256,7 @@ textarea {
 
 .mini-btn.done {
   background: #dff0eb;
-  color: #1f746a;
+  color: #2c9a86;
 }
 
 .empty {

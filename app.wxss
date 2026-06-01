@@ -1,7 +1,7 @@
 /**app.wxss**/
 page {
-  background: #f8f3ea;
-  color: #2d2824;
+  background: #fff7f5;
+  color: #4a332f;
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
@@ -27,7 +27,7 @@ button::after {
 
 .page {
   min-height: 100vh;
-  padding: 24rpx 28rpx 48rpx;
+  padding: 22rpx 26rpx 48rpx;
 }
 
 .section {
@@ -39,16 +39,16 @@ button::after {
   align-items: center;
   justify-content: space-between;
   margin-bottom: 18rpx;
-  font-size: 32rpx;
+  font-size: 31rpx;
   font-weight: 700;
-  color: #2d2824;
+  color: #4a332f;
 }
 
 .card {
-  border: 1rpx solid rgba(69, 47, 31, 0.08);
-  border-radius: 16rpx;
-  background: #fffaf2;
-  box-shadow: 0 12rpx 32rpx rgba(69, 47, 31, 0.08);
+  border: 1rpx solid rgba(230, 122, 136, 0.13);
+  border-radius: 22rpx;
+  background: #fffefd;
+  box-shadow: 0 14rpx 34rpx rgba(191, 99, 111, 0.08);
 }
 
 .primary-btn,
@@ -59,24 +59,27 @@ button::after {
   min-height: 84rpx;
   align-items: center;
   justify-content: center;
-  border-radius: 14rpx;
+  border-radius: 999rpx;
   font-size: 28rpx;
   font-weight: 700;
 }
 
 .primary-btn {
-  background: #d34f47;
+  background: #ff7f96;
   color: #fff;
+  box-shadow: 0 12rpx 24rpx rgba(255, 127, 150, 0.22);
 }
 
 .secondary-btn {
-  background: #1f746a;
+  background: #68c7b4;
   color: #fff;
+  box-shadow: 0 12rpx 24rpx rgba(104, 199, 180, 0.2);
 }
 
 .ghost-btn {
-  border: 1rpx solid rgba(69, 47, 31, 0.16);
-  color: #57483c;
+  border: 1rpx solid rgba(255, 127, 150, 0.28);
+  color: #dc647b;
+  background: #fffefd;
 }
 
 .danger-btn {
@@ -85,7 +88,7 @@ button::after {
 }
 
 .muted {
-  color: #8a7b6c;
+  color: #9b817a;
 }
 
 .tag {
@@ -94,8 +97,8 @@ button::after {
   align-items: center;
   border-radius: 999rpx;
   padding: 0 18rpx;
-  background: #efe4d4;
-  color: #715b49;
+  background: #fff0f3;
+  color: #dc647b;
   font-size: 23rpx;
   font-weight: 600;
 }

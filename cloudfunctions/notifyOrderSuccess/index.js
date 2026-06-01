@@ -10,7 +10,7 @@ const db = cloud.database()
 // thing2=点餐内容，thing17=商品明细，thing9=备注。
 function buildTemplateData(order) {
   const dishSummary = order.dishName || '点餐成功'
-  const detail = `${order.mealTime || '今日'} · ${dishSummary} · ${order.price || 0}元`
+  const detail = `${order.mealTime || '今日'} · ${dishSummary}`
 
   return {
     thing2: {
@@ -55,9 +55,26 @@ async function sendToSubscriber(subscriber, order) {
 
 exports.main = async (event) => {
   const order = event.order || {}
-  const { data } = await db.collection('subscribers')
-    .where({ enabled: true })
-    .get()
+  let data = []
+  try {
+    const result = await db.collection('subscribers')
+      .where({ enabled: true })
+      .get()
+    data = result.data || []
+  } catch (error) {
+    const message = String(error.errMsg || error.message || '')
+    if (message.includes('collection not exists') || message.includes('DATABASE_COLLECTION_NOT_EXIST')) {
+      return {
+        ok: true,
+        total: 0,
+        success: 0,
+        failed: [],
+        results: [],
+        warning: 'subscribers collection missing'
+      }
+    }
+    throw error
+  }
 
   const results = await Promise.all(data.map((subscriber) => sendToSubscriber(subscriber, order)))
 

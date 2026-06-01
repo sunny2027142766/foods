@@ -1,9 +1,8 @@
-<navigation-bar title="小游戏" back="{{false}}" color="#2d2824" background="#f8f3ea"></navigation-bar>
+<navigation-bar title="小游戏" back="{{false}}" color="#4a332f" background="#fff7f5"></navigation-bar>
 <scroll-view class="scrollarea" scroll-y type="list">
   <view class="page games-page">
     <view class="games-head">
-      <view class="games-title">等餐时间玩一会儿</view>
-      <view class="games-copy">三款轻量小游戏，适合碎片时间放松一下。</view>
+      <view class="games-title">玩一会儿</view>
     </view>
 
     <view class="game-list">

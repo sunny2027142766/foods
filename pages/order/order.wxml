@@ -1,68 +1,49 @@
-<navigation-bar title="今日点餐" back="{{false}}" color="#2d2824" background="#f8f3ea"></navigation-bar>
-<scroll-view class="scrollarea" scroll-y type="list">
-  <view class="page order-page">
-    <view class="order-banner">
-      <view>
-        <view class="banner-title">今天想吃什么？</view>
-        <view class="banner-copy">选好以后我就知道要准备什么，备注也可以写口味、小心情。</view>
-      </view>
-      <text class="banner-icon">🥢</text>
+<navigation-bar title="点餐" back="{{false}}" color="#4a332f" background="#fff7f5"></navigation-bar>
+<view class="page order-page">
+  <view class="order-top card">
+    <view class="top-copy">
+      <text class="top-title">今天吃什么</text>
+      <view class="top-sub">多选菜品，点一次就好</view>
     </view>
+    <button class="recommend-btn" bindtap="recommendMeal">推荐一餐</button>
+  </view>
 
-    <view class="section">
-      <view class="section-title">菜单</view>
-      <view class="empty card" wx:if="{{!menu.length}}">
-        <text>菜谱还没有上架，去管理页添加第一道菜。</text>
-      </view>
-      <view class="dish-list">
-        <view class="dish-row card {{item.className}}" wx:for="{{menu}}" wx:key="id" data-id="{{item.id}}" bindtap="selectDish">
-          <text class="dish-emoji">{{item.emoji}}</text>
-          <view class="dish-main">
-            <view class="dish-name">{{item.name}}</view>
-            <view class="muted">{{item.desc}}</view>
-          </view>
-          <view class="dish-side">
-            <text class="dish-price">¥{{item.price}}</text>
-            <text class="tag">{{item.category}}</text>
-            <text class="select-pill">{{item.selectText}}</text>
-          </view>
-        </view>
-      </view>
-    </view>
-
-    <view class="section">
-      <view class="section-title">点餐信息</view>
-      <view class="form card">
-        <view class="summary">
-          <text>已选 {{selectedCount}} 道</text>
-          <text>合计 ¥{{totalPrice}}</text>
-        </view>
-        <view class="field">
-          <text class="field-label">饭点</text>
-          <picker mode="selector" range="{{mealTimes}}" value="{{mealTimeIndex}}" bindchange="changeMealTime">
-            <view class="picker-value">{{mealTimes[mealTimeIndex]}}</view>
-          </picker>
-        </view>
-        <view class="field textarea-field">
-          <text class="field-label">备注</text>
-          <textarea value="{{note}}" maxlength="80" placeholder="比如少辣、多加青菜、今天想喝汤" bindinput="changeNote"></textarea>
-        </view>
-        <button class="primary-btn" bindtap="submitOrder">提交点餐</button>
-        <button class="ghost-btn reminder-btn" bindtap="requestReminderPermission">开启饭点订阅提醒</button>
-      </view>
-    </view>
-
-    <view class="section" wx:if="{{orders.length}}">
-      <view class="section-title">最近记录</view>
-      <view class="history">
-        <view class="history-row card" wx:for="{{orders}}" wx:key="id">
-          <view>
-            <view class="history-title">{{item.emoji}} {{item.dishName}}</view>
-            <view class="muted">{{item.mealTime}} · ¥{{item.price}} · {{item.noteText}}</view>
-          </view>
-          <text class="tag">{{item.status}}</text>
-        </view>
-      </view>
+  <view class="meal-card card">
+    <view>
+      <text class="meal-label">已选 {{selectedCount}} 道</text>
+      <view class="meal-names">{{selectedNames}}</view>
     </view>
   </view>
-</scroll-view>
+
+  <scroll-view class="menu-scroll" scroll-x>
+    <view class="menu-track">
+      <view class="dish-column" wx:for="{{menuColumns}}" wx:for-item="column" wx:key="id">
+        <view class="dish-card card {{dish.className}}" wx:for="{{column.items}}" wx:for-item="dish" wx:key="id" data-id="{{dish.id}}" bindtap="selectDish">
+          <view class="dish-head">
+            <text class="dish-emoji">{{dish.emoji}}</text>
+            <text class="select-pill">{{dish.selectText}}</text>
+          </view>
+          <view class="dish-name">{{dish.name}}</view>
+          <view class="muted">{{dish.desc}}</view>
+          <text class="tag">{{dish.category}}</text>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="confirm-card card">
+    <view class="compact-row">
+      <text class="field-label">饭点</text>
+      <picker mode="selector" range="{{mealTimes}}" value="{{mealTimeIndex}}" bindchange="changeMealTime">
+        <view class="picker-value">{{mealTimes[mealTimeIndex]}}</view>
+      </picker>
+    </view>
+    <view class="note-box">
+      <textarea value="{{note}}" maxlength="80" placeholder="少辣、多菜、想喝汤..." bindinput="changeNote"></textarea>
+    </view>
+    <view class="action-row">
+      <button class="notice-link" bindtap="requestReminderPermission">开启通知</button>
+      <button class="primary-btn submit-btn" bindtap="submitOrder">点好了</button>
+    </view>
+  </view>
+</view>

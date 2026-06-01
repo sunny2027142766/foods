@@ -5,7 +5,6 @@ cloud.init({
 })
 
 const db = cloud.database()
-const subscribers = db.collection('subscribers')
 
 exports.main = async (event) => {
   const { OPENID } = cloud.getWXContext()
@@ -19,7 +18,6 @@ exports.main = async (event) => {
     }
   }
 
-  const exist = await subscribers.where({ openid: OPENID }).limit(1).get()
   const payload = {
     openid: OPENID,
     templateId,
@@ -27,17 +25,28 @@ exports.main = async (event) => {
     updatedAt: now
   }
 
-  if (exist.data.length) {
-    await subscribers.doc(exist.data[0]._id).update({
-      data: payload
-    })
-  } else {
-    await subscribers.add({
-      data: {
-        ...payload,
-        createdAt: now
-      }
-    })
+  try {
+    const subscribers = db.collection('subscribers')
+    const exist = await subscribers.where({ openid: OPENID }).limit(1).get()
+
+    if (exist.data.length) {
+      await subscribers.doc(exist.data[0]._id).update({
+        data: payload
+      })
+    } else {
+      await subscribers.add({
+        data: {
+          ...payload,
+          createdAt: now
+        }
+      })
+    }
+  } catch (error) {
+    return {
+      ok: false,
+      errorCode: error.errCode,
+      errorMessage: error.errMsg || error.message || 'register subscriber failed'
+    }
   }
 
   return {

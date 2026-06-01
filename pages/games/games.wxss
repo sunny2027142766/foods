@@ -8,24 +8,17 @@ page {
 }
 
 .games-head {
-  min-height: 230rpx;
-  border-radius: 26rpx;
+  min-height: 180rpx;
+  border-radius: 34rpx;
   padding: 34rpx;
-  background: linear-gradient(135deg, #233f3b 0%, #2f6a63 100%);
-  color: #fffaf2;
+  background: linear-gradient(135deg, #dff8f0 0%, #ffe4eb 100%);
+  color: #4a332f;
+  box-shadow: 0 18rpx 38rpx rgba(104, 199, 180, 0.12);
 }
 
 .games-title {
   font-size: 46rpx;
   font-weight: 800;
-}
-
-.games-copy {
-  max-width: 520rpx;
-  margin-top: 18rpx;
-  color: rgba(255, 250, 242, 0.78);
-  font-size: 28rpx;
-  line-height: 1.5;
 }
 
 .game-list {
@@ -58,7 +51,7 @@ page {
   display: grid;
   gap: 8rpx;
   justify-items: center;
-  color: #d34f47;
+  color: #ff6f89;
   font-size: 22rpx;
   font-weight: 800;
 }

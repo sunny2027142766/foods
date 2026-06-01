@@ -7,14 +7,14 @@ Page({
     menu: [],
     reminders: [],
     orders: [],
-    categories: ['主食', '面食', '小吃', '甜品', '饮品'],
+    categories: ['热菜', '主食', '小吃', '饮品', '甜品', '快餐'],
     categoryIndex: 0,
     form: {
       name: '',
       price: '',
       emoji: '🍚',
       desc: '',
-      category: '主食'
+      category: '热菜'
     }
   },
 
@@ -51,7 +51,7 @@ Page({
         ...item,
         statusText: item.enabled ? '下架' : '上架',
         statusLabel: item.enabled ? '已上架' : '已下架',
-        dishMeta: `${item.category} · ¥${item.price}`,
+        dishMeta: item.category,
         statusClass: item.enabled ? 'enabled' : 'disabled'
       })),
       reminders: store.getReminders().map((item) => ({
